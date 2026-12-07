@@ -8,7 +8,16 @@
     <title>Nos prestations | Berjou Digital</title>
   </head>
   <body>
-    <div id="app"></div>
+    <h1>Catalogue BerjouDigital</h1>
+    <p>Découvrez nos prestations web.</p>
+    <label for="filtre-categorie">Catégorie</label>
+    <select id="filtre-categorie">
+      <option value="toutes">Toutes les catégories</option>
+      <option value="creation">Création</option>
+      <option value="seo">Référencement</option>
+      <option value="maintenance">Maintenance</option>
+    </select>
+    <div id="liste-prestations"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
