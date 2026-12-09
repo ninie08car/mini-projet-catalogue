@@ -1,7 +1,9 @@
+type Categorie = "creation" | "seo" | "maintenance";
+
 export interface Prestation {
   id: number;
   nom: string;
-  categorie: string;
+  categorie: Categorie;
   prix: number;
   active: boolean;
 }
