@@ -50,7 +50,18 @@ afficherPrestations(prestations);
 const filtreCategorie =
   document.querySelector<HTMLSelectElement>("#filtre-categorie");
 filtreCategorie?.addEventListener("change", () => {
-  const categorieChoisie = filtreCategorie.value;
+  mettreAJourCatalogue();
+});
+
+const triPrix = document.querySelector<HTMLSelectElement>("#tri-prix");
+console.log(triPrix);
+
+triPrix?.addEventListener("change", () => {
+  mettreAJourCatalogue();
+});
+
+function mettreAJourCatalogue(): void {
+  const categorieChoisie = filtreCategorie?.value ?? "toutes";
   const ordreChoisi = triPrix?.value ?? "defaut";
   const resultat = prestations.filter(
     (prestation) =>
@@ -63,36 +74,4 @@ filtreCategorie?.addEventListener("change", () => {
     resultat.sort((a, b) => b.prix - a.prix);
   }
   afficherPrestations(resultat);
-});
-
-const triPrix = document.querySelector<HTMLSelectElement>("#tri-prix");
-console.log(triPrix);
-
-triPrix?.addEventListener("change", () => {
-  const ordreChoisi = triPrix.value;
-  const categorieChoisie = filtreCategorie?.value ?? "toutes";
-  const prestationsFiltrees = prestations.filter(
-    (prestation) =>
-      categorieChoisie === "toutes" ||
-      prestation.categorie === categorieChoisie,
-  );
-  if (ordreChoisi === "croissant") {
-    const prestationsTriees = [...prestationsFiltrees].sort(
-      (a, b) => a.prix - b.prix,
-    );
-    afficherPrestations(prestationsTriees);
-  } else if (ordreChoisi === "decroissant") {
-    const prestationsTriees = [...prestationsFiltrees].sort(
-      (a, b) => b.prix - a.prix,
-    );
-    afficherPrestations(prestationsTriees);
-  } else {
-    afficherPrestations(prestationsFiltrees);
-  }
-});
-
-function mettreAJourCatalogue(): void {
-  const categorieChoisie = filtreCategorie?.value ?? "toutes";
-  const ordreChoisi = triPrix?.value ?? "defaut";
-  console.log(categorieChoisie, ordreChoisi);
 }
